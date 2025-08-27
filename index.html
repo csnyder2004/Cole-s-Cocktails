@@ -7,9 +7,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-  <title>Cocktail Explorer — TheCocktailDB</title>
+  <title>Cole's Cocktails — TheCocktailDB</title>
 
   <link rel="preconnect" href="https://www.thecocktaildb.com">
+  <!-- Make sure this filename matches your actual stylesheet: styles.css or style.css -->
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -19,58 +20,62 @@
         <div class="logo" aria-hidden="true"></div>
         <h1>Cole's Cocktails <span class="small">· powered by TheCocktailDB</span></h1>
       </div>
+
       <div class="controls" role="group" aria-label="Search and filters">
-        <!-- keep your search input the same -->
+        <!-- Search -->
         <input id="q" type="search" placeholder="Search by name (e.g., Margarita)" autocomplete="off" aria-label="Search cocktails by name">
 
-        <!-- NEW: collapsible filters wrapper -->
+        <!-- Collapsible filters wrapper (for mobile toggle) -->
         <div id="filtersWrap" class="filters-wrap">
-            <select id="ingredient" aria-label="Filter by ingredient"><option value="">Ingredient</option></select>
-            <select id="category" aria-label="Filter by category"><option value="">Category</option></select>
-            <select id="alcoholic" aria-label="Filter by alcoholic"><option value="">Alcoholic</option></select>
-            <select id="glass" aria-label="Filter by glass"><option value="">Glass</option></select>
+          <select id="ingredient" aria-label="Filter by ingredient"><option value="">Ingredient</option></select>
+          <select id="category" aria-label="Filter by category"><option value="">Category</option></select>
+          <select id="alcoholic" aria-label="Filter by alcoholic"><option value="">Alcoholic</option></select>
+          <select id="glass" aria-label="Filter by glass"><option value="">Glass</option></select>
         </div>
 
-        <button id="randomBtn" class="btn-primary" title="Surprise me (Random)">🎲 Surprise</button>
-        <button id="resetBtn" class="btn-ghost" title="Reset filters">↺ Reset</button>
+        <!-- Actions -->
         <button id="randomBtn" class="btn-primary" title="Surprise me (Random)">🎲 Surprise</button>
         <button id="resetBtn" class="btn-ghost" title="Reset filters">↺ Reset</button>
         <button id="filtersToggle" class="btn-ghost mobile-only" aria-expanded="false" aria-controls="filtersWrap">☰ Filters</button>
-
       </div>
     </div>
   </header>
-<!-- Cocktail collage hero background -->
-<section id="hero" aria-hidden="true">
-  <div class="hero-grid" id="heroGrid"></div>
-  <div class="hero-vignette"></div>
-</section>
-<!-- Favorites section -->
-<section id="favorites" class="main" hidden>
-  <div class="meta-bar">
-    <h2>❤️ Your Favorites</h2>
-    <button id="closeFavs" class="btn-ghost">← Back</button>
-  </div>
-  <div id="favResults" class="grid"></div>
-  <div id="favEmpty" class="empty">
-    <p>You haven’t added any favorites yet.</p>
-  </div>
-</section>
+
+  <!-- Cocktail collage hero background -->
+  <section id="hero" aria-hidden="true">
+    <div class="hero-grid" id="heroGrid"></div>
+    <div class="hero-vignette"></div>
+  </section>
+
+  <!-- Favorites section -->
+  <section id="favorites" class="main" hidden>
+    <div class="meta-bar">
+      <h2>❤️ Your Favorites</h2>
+      <button id="closeFavs" class="btn-ghost">← Back</button>
+    </div>
+    <div id="favResults" class="grid"></div>
+    <div id="favEmpty" class="empty">
+      <p>You haven’t added any favorites yet.</p>
+    </div>
+  </section>
 
   <main class="main">
     <div class="meta-bar">
       <span id="resultCount" class="pill">0 results</span>
       <span class="pill">Favorites: <span id="favCount">0</span></span>
       <span class="small">Tip: Press <span class="kbd">/</span> to focus search • <span class="kbd">Esc</span> closes recipe</span>
-      <span class="pill">Favorites: <span id="favCount">0</span></span>
-    <button id="viewFavs" class="btn-ghost">View Favorites</button>
-
+      <button id="viewFavs" class="btn-ghost">View Favorites</button>
     </div>
+
     <div id="results" class="grid" aria-live="polite"></div>
+
     <div id="empty" class="empty" hidden>
       <p><strong>No results.</strong> Try another search, tweak filters, or hit <em>Surprise</em> 🎲</p>
     </div>
-    <div id="loading" style="display:none; padding:32px"><div class="loader" role="status" aria-label="Loading"></div></div>
+
+    <div id="loading" style="display:none; padding:32px">
+      <div class="loader" role="status" aria-label="Loading"></div>
+    </div>
   </main>
 
   <!-- Modal -->
