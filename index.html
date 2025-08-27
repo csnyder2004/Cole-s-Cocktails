@@ -3,7 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0f1220">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
   <title>Cocktail Explorer — TheCocktailDB</title>
+
   <link rel="preconnect" href="https://www.thecocktaildb.com">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -12,16 +17,26 @@
     <div class="wrap">
       <div class="brand">
         <div class="logo" aria-hidden="true"></div>
-        <h1>Cole's Cocktail Explorer <span class="small">· powered by TheCocktailDB</span></h1>
+        <h1>Cole's Cocktails <span class="small">· powered by TheCocktailDB</span></h1>
       </div>
       <div class="controls" role="group" aria-label="Search and filters">
+        <!-- keep your search input the same -->
         <input id="q" type="search" placeholder="Search by name (e.g., Margarita)" autocomplete="off" aria-label="Search cocktails by name">
-        <select id="ingredient" aria-label="Filter by ingredient"><option value="">Ingredient</option></select>
-        <select id="category" aria-label="Filter by category"><option value="">Category</option></select>
-        <select id="alcoholic" aria-label="Filter by alcoholic"><option value="">Alcoholic</option></select>
-        <select id="glass" aria-label="Filter by glass"><option value="">Glass</option></select>
+
+        <!-- NEW: collapsible filters wrapper -->
+        <div id="filtersWrap" class="filters-wrap">
+            <select id="ingredient" aria-label="Filter by ingredient"><option value="">Ingredient</option></select>
+            <select id="category" aria-label="Filter by category"><option value="">Category</option></select>
+            <select id="alcoholic" aria-label="Filter by alcoholic"><option value="">Alcoholic</option></select>
+            <select id="glass" aria-label="Filter by glass"><option value="">Glass</option></select>
+        </div>
+
         <button id="randomBtn" class="btn-primary" title="Surprise me (Random)">🎲 Surprise</button>
         <button id="resetBtn" class="btn-ghost" title="Reset filters">↺ Reset</button>
+        <button id="randomBtn" class="btn-primary" title="Surprise me (Random)">🎲 Surprise</button>
+        <button id="resetBtn" class="btn-ghost" title="Reset filters">↺ Reset</button>
+        <button id="filtersToggle" class="btn-ghost mobile-only" aria-expanded="false" aria-controls="filtersWrap">☰ Filters</button>
+
       </div>
     </div>
   </header>

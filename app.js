@@ -41,6 +41,10 @@
   const closeFavsBtn = document.getElementById("closeFavs");
   const mainSection = document.querySelector("main.main");
 
+  // --- Mobile filters toggle refs (Step 3C only) ---
+  const filtersWrap = document.getElementById("filtersWrap");
+  const filtersToggle = document.getElementById("filtersToggle");
+
   // -------- Favorites --------
   const favKey = "cocktail-favorites-v1";
   let favorites = loadFavorites();
@@ -48,19 +52,14 @@
   favCount.textContent = favorites.length;
 
   function loadFavorites() {
-    try {
-      return JSON.parse(localStorage.getItem(favKey) || "[]");
-    } catch {
-      return [];
-    }
+    try { return JSON.parse(localStorage.getItem(favKey) || "[]"); }
+    catch { return []; }
   }
   function saveFavorites() {
     localStorage.setItem(favKey, JSON.stringify(favorites));
     favCount.textContent = favorites.length;
   }
-  function isFav(id) {
-    return favorites.some((d) => d.idDrink === id);
-  }
+  function isFav(id) { return favorites.some((d) => d.idDrink === id); }
   function toggleFav(drink) {
     if (!drink?.idDrink) return;
     if (isFav(drink.idDrink)) {
@@ -89,9 +88,7 @@
       modalFavBtn.textContent = pressed ? "❤️" : "🤍";
     }
     // If Favorites page is visible, refresh it
-    if (favSection && !favSection.hidden) {
-      renderFavorites();
-    }
+    if (favSection && !favSection.hidden) renderFavorites();
   }
 
   // -------- API --------
@@ -120,24 +117,18 @@
   }
   function fillSelect(select, items) {
     const frag = document.createDocumentFragment();
-    (items || [])
-      .sort((a, b) => a.localeCompare(b))
-      .forEach((val) => {
-        const opt = document.createElement("option");
-        opt.value = val;
-        opt.textContent = val;
-        frag.appendChild(opt);
-      });
+    (items || []).sort((a, b) => a.localeCompare(b)).forEach((val) => {
+      const opt = document.createElement("option");
+      opt.value = val;
+      opt.textContent = val;
+      frag.appendChild(opt);
+    });
     select.appendChild(frag);
   }
 
   // -------- UI helpers --------
-  function setLoading(v) {
-    loading.style.display = v ? "block" : "none";
-  }
-  function showEmpty(v) {
-    empty.hidden = !v;
-  }
+  function setLoading(v) { loading.style.display = v ? "block" : "none"; }
+  function showEmpty(v) { empty.hidden = !v; }
 
   // -------- Cards rendering --------
   function renderCards(drinks) {
@@ -148,9 +139,7 @@
       return;
     }
     showEmpty(false);
-    resultCount.textContent = `${drinks.length} result${
-      drinks.length === 1 ? "" : "s"
-    }`;
+    resultCount.textContent = `${drinks.length} result${drinks.length === 1 ? "" : "s"}`;
 
     const frag = document.createDocumentFragment();
     drinks.forEach((drink) => {
@@ -163,31 +152,16 @@
         <div class="card-body">
           <h3 class="title">${escapeHtml(drink.strDrink || "Unnamed")}</h3>
           <div class="tags">
-            ${
-              drink.strCategory
-                ? `<span class="tag">${escapeHtml(drink.strCategory)}</span>`
-                : ""
-            }
-            ${
-              drink.strAlcoholic
-                ? `<span class="tag">${escapeHtml(drink.strAlcoholic)}</span>`
-                : ""
-            }
-            ${
-              drink.strGlass
-                ? `<span class="tag">${escapeHtml(drink.strGlass)}</span>`
-                : ""
-            }
+            ${drink.strCategory ? `<span class="tag">${escapeHtml(drink.strCategory)}</span>` : ""}
+            ${drink.strAlcoholic ? `<span class="tag">${escapeHtml(drink.strAlcoholic)}</span>` : ""}
+            ${drink.strGlass ? `<span class="tag">${escapeHtml(drink.strGlass)}</span>` : ""}
           </div>
           <div class="actions">
-            <button class="btn-ghost" data-open="${
-              drink.idDrink
-            }" title="View recipe">📖 Recipe</button>
-            <button class="icon-btn" data-fav="${drink.idDrink}" aria-pressed="${isFav(
-        drink.idDrink
-      )}" title="${
-        isFav(drink.idDrink) ? "Remove favorite" : "Add favorite"
-      }">${isFav(drink.idDrink) ? "❤️" : "🤍"}</button>
+            <button class="btn-ghost" data-open="${drink.idDrink}" title="View recipe">📖 Recipe</button>
+            <button class="icon-btn" data-fav="${drink.idDrink}" aria-pressed="${isFav(drink.idDrink)}"
+                    title="${isFav(drink.idDrink) ? "Remove favorite" : "Add favorite"}">
+              ${isFav(drink.idDrink) ? "❤️" : "🤍"}
+            </button>
           </div>
         </div>
       `;
@@ -207,16 +181,18 @@
     favEmpty.hidden = true;
 
     const frag = document.createDocumentFragment();
-    favorites.forEach(drink => {
+    favorites.forEach((drink) => {
       const card = document.createElement("article");
       card.className = "card";
       card.innerHTML = `
-        <img class="thumb" loading="lazy" src="${(drink.strDrinkThumb||"").replace("/preview","")}" alt="${escapeHtml(drink.strDrink||"")}">
+        <img class="thumb" loading="lazy"
+             src="${(drink.strDrinkThumb || "").replace("/preview","")}"
+             alt="${escapeHtml(drink.strDrink || "")}">
         <div class="card-body">
-          <h3 class="title">${escapeHtml(drink.strDrink||"Unnamed")}</h3>
+          <h3 class="title">${escapeHtml(drink.strDrink || "Unnamed")}</h3>
           <div class="tags">
-            ${drink.strCategory?`<span class="tag">${escapeHtml(drink.strCategory)}</span>`:""}
-            ${drink.strAlcoholic?`<span class="tag">${escapeHtml(drink.strAlcoholic)}</span>`:""}
+            ${drink.strCategory ? `<span class="tag">${escapeHtml(drink.strCategory)}</span>` : ""}
+            ${drink.strAlcoholic ? `<span class="tag">${escapeHtml(drink.strAlcoholic)}</span>` : ""}
           </div>
           <div class="actions">
             <button class="btn-ghost" data-open="${drink.idDrink}" title="View recipe">📖 Recipe</button>
@@ -249,41 +225,11 @@
     setLoading(true);
     try {
       const promises = [];
-      if (name) {
-        promises.push(
-          fetchJSON(`search.php?s=${encodeURIComponent(name)}`).then(
-            (d) => d.drinks || []
-          )
-        );
-      }
-      if (ing) {
-        promises.push(
-          fetchJSON(`filter.php?i=${encodeURIComponent(ing)}`).then(
-            (d) => d.drinks || []
-          )
-        );
-      }
-      if (cat) {
-        promises.push(
-          fetchJSON(`filter.php?c=${encodeURIComponent(cat)}`).then(
-            (d) => d.drinks || []
-          )
-        );
-      }
-      if (alc) {
-        promises.push(
-          fetchJSON(`filter.php?a=${encodeURIComponent(alc)}`).then(
-            (d) => d.drinks || []
-          )
-        );
-      }
-      if (glass) {
-        promises.push(
-          fetchJSON(`filter.php?g=${encodeURIComponent(glass)}`).then(
-            (d) => d.drinks || []
-          )
-        );
-      }
+      if (name) promises.push(fetchJSON(`search.php?s=${encodeURIComponent(name)}`).then((d) => d.drinks || []));
+      if (ing)  promises.push(fetchJSON(`filter.php?i=${encodeURIComponent(ing)}`).then((d) => d.drinks || []));
+      if (cat)  promises.push(fetchJSON(`filter.php?c=${encodeURIComponent(cat)}`).then((d) => d.drinks || []));
+      if (alc)  promises.push(fetchJSON(`filter.php?a=${encodeURIComponent(alc)}`).then((d) => d.drinks || []));
+      if (glass)promises.push(fetchJSON(`filter.php?g=${encodeURIComponent(glass)}`).then((d) => d.drinks || []));
 
       const lists = await Promise.all(promises);
 
@@ -291,7 +237,6 @@
       let idSet = null;
       const idToBasic = new Map();
 
-      // collect id sets
       lists.forEach((list) => {
         const ids = new Set(list.map((x) => x.idDrink));
         if (idSet === null) idSet = ids;
@@ -303,9 +248,7 @@
       lists.forEach((list) => {
         list.forEach((item) => {
           idToBasic.set(item.idDrink, item);
-          if (Object.keys(item).length > 10) {
-            byIdRich.set(item.idDrink, item);
-          }
+          if (Object.keys(item).length > 10) byIdRich.set(item.idDrink, item);
         });
       });
 
@@ -315,18 +258,11 @@
       // Enrich minimal items
       const needLookup = LIMITED.filter((id) => !byIdRich.has(id));
       const lookedUp = await Promise.all(
-        needLookup.map((id) =>
-          fetchJSON(`lookup.php?i=${id}`)
-            .then((d) => d.drinks?.[0])
-            .catch(() => null)
-        )
+        needLookup.map((id) => fetchJSON(`lookup.php?i=${id}`).then((d) => d.drinks?.[0]).catch(() => null))
       );
       lookedUp.filter(Boolean).forEach((dr) => byIdRich.set(dr.idDrink, dr));
 
-      const finalDrinks = LIMITED.map(
-        (id) => byIdRich.get(id) || idToBasic.get(id)
-      ).filter(Boolean);
-
+      const finalDrinks = LIMITED.map((id) => byIdRich.get(id) || idToBasic.get(id)).filter(Boolean);
       renderCards(finalDrinks);
     } catch (err) {
       console.error(err);
@@ -342,8 +278,7 @@
     try {
       const data = await fetchJSON("random.php");
       const drink = data.drinks?.[0];
-      if (drink) renderCards([drink]);
-      else renderCards([]);
+      if (drink) renderCards([drink]); else renderCards([]);
       setHeroBlur(true); // treat as an active result state
     } catch (e) {
       console.error(e);
@@ -367,11 +302,7 @@
 
       // Meta chips
       mMeta.innerHTML = "";
-      [
-        ["Category", drink.strCategory],
-        ["Alcoholic", drink.strAlcoholic],
-        ["Glass", drink.strGlass],
-      ].forEach(([k, v]) => {
+      [["Category", drink.strCategory], ["Alcoholic", drink.strAlcoholic], ["Glass", drink.strGlass]].forEach(([k, v]) => {
         if (v) {
           const span = document.createElement("span");
           span.className = "pill";
@@ -389,8 +320,7 @@
       });
 
       // Instructions
-      mInstr.textContent =
-        drink.strInstructions || drink.strInstructionsEN || "—";
+      mInstr.textContent = drink.strInstructions || drink.strInstructionsEN || "—";
 
       // Fav state
       const pressed = isFav(drink.idDrink);
@@ -401,9 +331,7 @@
       modal.setAttribute("open", "");
       modal.removeAttribute("aria-hidden");
       trapFocusOpen();
-    } catch (e) {
-      console.error(e);
-    }
+    } catch (e) { console.error(e); }
   }
 
   function getIngredients(drink) {
@@ -411,9 +339,7 @@
     for (let i = 1; i <= 15; i++) {
       const ing = drink[`strIngredient${i}`];
       const meas = drink[`strMeasure${i}`];
-      if (ing && ing.trim()) {
-        list.push({ ing: ing.trim(), measure: (meas || "").trim() });
-      }
+      if (ing && ing.trim()) list.push({ ing: ing.trim(), measure: (meas || "").trim() });
     }
     return list;
   }
@@ -458,40 +384,23 @@
   function anyFilterActive() {
     return !!(
       (searchInput.value && searchInput.value.trim()) ||
-      ingredientSel.value ||
-      categorySel.value ||
-      alcoholicSel.value ||
-      glassSel.value
+      ingredientSel.value || categorySel.value || alcoholicSel.value || glassSel.value
     );
   }
 
   // -------- Modal UX & a11y --------
   closeModalBtn.addEventListener("click", closeModal);
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) closeModal();
-  });
+  modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && modal.hasAttribute("open")) closeModal();
-    if (e.key === "/" && document.activeElement !== searchInput) {
-      e.preventDefault();
-      searchInput.focus();
-    }
+    if (e.key === "/" && document.activeElement !== searchInput) { e.preventDefault(); searchInput.focus(); }
   });
   modalFavBtn.addEventListener("click", () => currentDetail && toggleFav(currentDetail));
 
   let lastFocus = null;
-  function trapFocusOpen() {
-    lastFocus = document.activeElement;
-    closeModalBtn.focus();
-  }
-  function trapFocusClose() {
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-  function closeModal() {
-    modal.removeAttribute("open");
-    modal.setAttribute("aria-hidden", "true");
-    trapFocusClose();
-  }
+  function trapFocusOpen() { lastFocus = document.activeElement; closeModalBtn.focus(); }
+  function trapFocusClose() { if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  function closeModal() { modal.removeAttribute("open"); modal.setAttribute("aria-hidden", "true"); trapFocusClose(); }
 
   // -------- Events --------
   const debouncedSearch = debounce(searchAndFilter, 300);
@@ -516,7 +425,7 @@
   // Results (and Favorites) click handling
   results.addEventListener("click", handleGridClick);
   if (favGrid) favGrid.addEventListener("click", handleGridClick);
-  function handleGridClick(e){
+  function handleGridClick(e) {
     const openBtn = e.target.closest("[data-open]");
     const favBtn = e.target.closest("[data-fav]");
     if (openBtn) {
@@ -547,22 +456,22 @@
   if (viewFavsBtn) viewFavsBtn.addEventListener("click", showFavorites);
   if (closeFavsBtn) closeFavsBtn.addEventListener("click", closeFavorites);
 
+  // --- Mobile filters toggle wiring (Step 3C) ---
+  if (filtersToggle && filtersWrap) {
+    filtersToggle.addEventListener("click", () => {
+      const open = filtersWrap.classList.toggle("open");
+      filtersToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+
   // -------- Utils --------
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, (c) => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;",
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
     })[c]);
   }
   function debounce(fn, delay = 300) {
-    let t;
-    return (...args) => {
-      clearTimeout(t);
-      t = setTimeout(() => fn(...args), delay);
-    };
+    let t; return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), delay); };
   }
 
   // -------- Init --------
@@ -571,8 +480,6 @@
       await populateFilters();
       await initHero();
       setHeroBlur(false);
-    } catch (e) {
-      console.error(e);
-    }
+    } catch (e) { console.error(e); }
   })();
 })();

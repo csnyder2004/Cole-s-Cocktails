@@ -349,3 +349,59 @@ select option:hover {
   font-size: 20px;
   font-weight: 600;
 }
+/* === Mobile improvements === */
+
+/* Bigger tap targets everywhere */
+button, select, input { min-height: 44px; }
+
+/* Only show the Filters toggle on small screens */
+.mobile-only { display:none; }
+
+/* Collapsible filters: default open on desktop, collapsed on mobile */
+.filters-wrap { display: contents; } /* acts like before on large screens */
+
+@media (max-width: 700px){
+  /* tighter grid on phones */
+  .controls{
+    grid-template-columns: 1fr auto auto; /* search + 2 buttons + toggle flows */
+    grid-auto-rows: auto;
+    gap: 8px;
+  }
+  /* show the mobile toggle */
+  .mobile-only { display: inline-block; }
+
+  /* put search across full width */
+  #q { grid-column: 1 / -1; }
+
+  /* collapse filters by default; when expanded, stack them 2 per row */
+  .filters-wrap {
+    display: none; /* collapsed by default */
+    grid-column: 1 / -1;
+    background: linear-gradient(180deg, var(--panel), var(--panel-2));
+    border: 1px solid #262c52;
+    border-radius: 12px;
+    padding: 8px;
+    gap: 8px;
+  }
+  .filters-wrap.open {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .filters-wrap select { width: 100%; }
+
+  /* make cards a little bigger to reduce accidental taps */
+  .grid { grid-template-columns: repeat( auto-fill, minmax(200px, 1fr) ); gap: 12px; }
+
+  /* tone down heavy effects on phones to reduce jank */
+  .card { box-shadow: 0 8px 20px rgba(0,0,0,.3); }
+  .card:hover { transform: none; } /* touch devices don't need hover lift */
+
+  /* hero performance: fewer rows, lighter blur */
+  .hero-grid{ height: 44vh; grid-auto-rows: 70px; gap: 8px; }
+  #hero.is-blurred .hero-grid{ filter: blur(6px) saturate(.9) brightness(.85); opacity: .35; }
+}
+
+/* iOS Safari safe viewport (optional but nice) */
+@supports (height: 100dvh){
+  #hero{ height: 100dvh; }
+}
